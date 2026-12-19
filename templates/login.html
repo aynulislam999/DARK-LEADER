@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dark Leader Glory — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#05060e;--card:rgba(13,15,32,.82);--line:rgba(139,92,246,.28);--text:#f3f1ff;--dim:#9a9ecb;--violet:#8b5cf6;--blue:#3b82f6;--cyan:#22d3ee;--pink:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+    min-height:100svh;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);
+    background:
+        radial-gradient(620px 460px at 12% -8%, rgba(139,92,246,.30), transparent 65%),
+        radial-gradient(560px 460px at 105% 15%, rgba(34,211,238,.18), transparent 65%),
+        radial-gradient(600px 480px at 40% 112%, rgba(244,114,182,.16), transparent 65%),
+        var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    overflow-x:hidden;
+}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;z-index:0;animation:drift 20s ease-in-out infinite alternate}
+.o1{width:280px;height:280px;background:#6d28d9;top:-80px;left:-70px}
+.o2{width:240px;height:240px;background:#0e7490;top:40%;right:-90px;animation-delay:-7s}
+.o3{width:260px;height:260px;background:#9d174d;bottom:-100px;left:20%;animation-delay:-13s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
+.mascot{position:relative;z-index:2;width:150px;margin-bottom:-38px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 14px 26px rgba(2,3,14,.6)) drop-shadow(0 0 22px rgba(139,92,246,.45))}
+.mascot svg{display:block;width:100%;height:auto}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.card{
+    position:relative;width:100%;padding:56px 28px 32px;border-radius:26px;
+    background:linear-gradient(165deg,rgba(19,20,42,.92),rgba(7,8,20,.97));
+    border:1px solid transparent;
+    background-clip:padding-box;
+    box-shadow:0 30px 80px rgba(2,3,14,.7),inset 0 1px 0 rgba(255,255,255,.05);
+    animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:-1;
+    background:linear-gradient(140deg,rgba(139,92,246,.65),rgba(255,255,255,.06) 45%,rgba(34,211,238,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+h1{font-family:Sora,Inter,sans-serif;font-size:25px;font-weight:800;text-align:center;letter-spacing:-.2px}
+.sub{text-align:center;color:var(--dim);font-size:13.5px;margin-top:7px;margin-bottom:26px}
+label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#cbd0ef;margin:0 0 7px 2px}
+.field{position:relative;margin-bottom:16px}
+.field i.fi{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#8b8fc0;font-size:14px;pointer-events:none}
+.field input{width:100%;padding:14px 16px 14px 42px;border-radius:14px;border:1px solid rgba(139,92,246,.25);
+    background:rgba(255,255,255,.035);color:var(--text);font-size:15px;outline:none;transition:.2s}
+.field input::placeholder{color:#6b6f98}
+.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.14),0 0 22px rgba(139,92,246,.18)}
+.field.has-eye input{padding-right:44px}
+.eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;color:#8b8fc0;font-size:14px;cursor:pointer;padding:4px}
+.eye:hover{color:var(--cyan)}
+#confirm-wrap{display:none}
+.err{min-height:18px;text-align:center;margin:2px 0 6px;color:#fca5a5;font-size:12.5px;font-weight:600}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:14px;cursor:pointer;
+    font-size:14.5px;font-weight:800;letter-spacing:.3px;color:#fff;
+    background:linear-gradient(120deg,var(--violet),var(--blue) 55%,var(--cyan));
+    box-shadow:0 14px 34px rgba(99,102,241,.4),inset 0 1px 0 rgba(255,255,255,.3);
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    position:relative;overflow:hidden;transition:transform .15s}
+.btn::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+    transform:translateX(-120%) skewX(-20deg);animation:shine 4s infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(300%) skewX(-20deg)}}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:wait}
+.switch-row{display:flex;align-items:center;gap:10px;margin-top:24px;color:#6b7194;font-size:11px}
+.switch-row::before,.switch-row::after{content:"";flex:1;height:1px;background:rgba(139,92,246,.22)}
+.switch-row span{white-space:nowrap;font-size:12.5px}
+.switch-row a{color:var(--cyan);font-weight:700;text-decoration:none;cursor:pointer}
+.switch-row a:hover{text-decoration:underline}
+.foot{margin-top:22px;color:#565a82;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+@media(max-width:380px){.card{padding:52px 20px 26px}}
+
+.ripple{position:relative;overflow:hidden}
+.ripple-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div class="wrap">
+  <div class="mascot">
+    <svg viewBox="0 0 200 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4f1ff"/>
+          <stop offset="100%" stop-color="#c9c3f0"/>
+        </linearGradient>
+        <linearGradient id="armGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e9e5ff"/>
+          <stop offset="100%" stop-color="#b9b2e8"/>
+        </linearGradient>
+        <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8b5cf6"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+
+      <!-- arms resting on the card -->
+      <ellipse cx="52" cy="140" rx="17" ry="21" fill="url(#armGrad)"/>
+      <ellipse cx="148" cy="140" rx="17" ry="21" fill="url(#armGrad)"/>
+      <path d="M46 96 Q40 118 50 132" stroke="#d8d3f7" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <path d="M154 96 Q160 118 150 132" stroke="#d8d3f7" stroke-width="13" stroke-linecap="round" fill="none"/>
+
+      <!-- antenna -->
+      <line x1="100" y1="10" x2="100" y2="28" stroke="url(#nodeGrad)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="8" r="7" fill="url(#nodeGrad)"/>
+
+      <!-- side nodes -->
+      <circle cx="34" cy="68" r="9" fill="url(#nodeGrad)"/>
+      <circle cx="166" cy="68" r="9" fill="url(#nodeGrad)"/>
+
+      <!-- head -->
+      <rect x="38" y="26" width="124" height="92" rx="38" fill="url(#headGrad)" stroke="#ffffff" stroke-opacity=".5"/>
+
+      <!-- face visor -->
+      <rect x="55" y="49" width="90" height="50" rx="22" fill="#0b0c22"/>
+
+      <!-- glowing happy eyes -->
+      <path d="M70 76 Q79 63 88 76" stroke="#5eead4" stroke-width="5.5" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 5px #5eead4)"/>
+      <path d="M112 76 Q121 63 130 76" stroke="#5eead4" stroke-width="5.5" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 5px #5eead4)"/>
+    </svg>
+  </div>
+  <div class="card">
+    <h1 id="form-title">Welcome Back</h1>
+    <p class="sub" id="form-sub">Sign in to manage your bots.</p>
+
+    <form onsubmit="submitForm(event)" autocomplete="off">
+        <label for="username">Username</label>
+        <div class="field">
+            <i class="fa-solid fa-user fi"></i>
+            <input id="username" type="text" placeholder="Enter your username" autocomplete="off" required>
+        </div>
+
+        <label for="password">Password</label>
+        <div class="field has-eye">
+            <i class="fa-solid fa-lock fi"></i>
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="off" required>
+            <button type="button" class="eye" onclick="togglePw('password',this)" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <div id="confirm-wrap">
+            <label for="confirm">Confirm Password</label>
+            <div class="field has-eye">
+                <i class="fa-solid fa-lock fi"></i>
+                <input id="confirm" type="password" placeholder="Confirm your password" autocomplete="off">
+                <button type="button" class="eye" onclick="togglePw('confirm',this)" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+            </div>
+        </div>
+
+        <div id="err" class="err"></div>
+
+        <button class="btn" type="submit" id="submit-btn">
+            <span id="submit-label">Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </form>
+
+    <div class="switch-row">
+        <span id="switch-text">Don't have an account?</span>
+        <a id="switch-link" onclick="switchMode()">Sign up</a>
+    </div>
+  </div>
+
+  <div class="foot">Dark Leader Glory</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchMode(){
+    mode = (mode === "login") ? "register" : "login";
+    const title = document.getElementById("form-title");
+    const sub = document.getElementById("form-sub");
+    const label = document.getElementById("submit-label");
+    const switchText = document.getElementById("switch-text");
+    const switchLink = document.getElementById("switch-link");
+    const confirmWrap = document.getElementById("confirm-wrap");
+    const err = document.getElementById("err");
+    err.innerText = "";
+    document.getElementById("confirm").value = "";
+    if(mode === "register"){
+        title.innerText = "Create Account";
+        sub.innerText = "Join and start earning with us.";
+        label.innerText = "Sign Up";
+        switchText.innerText = "Already have an account?";
+        switchLink.innerText = "Sign in";
+        confirmWrap.style.display = "block";
+        confirmWrap.style.animation = "none"; void confirmWrap.offsetWidth; confirmWrap.style.animation = "cardIn .35s ease both";
+    } else {
+        title.innerText = "Welcome Back";
+        sub.innerText = "Sign in to manage your bots.";
+        label.innerText = "Sign In";
+        switchText.innerText = "Don't have an account?";
+        switchLink.innerText = "Sign up";
+        confirmWrap.style.display = "none";
+    }
+}
+
+function togglePw(id, btn){
+    const inp = document.getElementById(id);
+    const icon = btn.querySelector("i");
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    icon.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    const btn = document.getElementById("submit-btn");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            FX.error();
+            err.innerText = "Passwords don't match";
+            return;
+        }
+    }
+
+    btn.disabled = true;
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({username, password})
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ FX.success(); location.href = "/dashboard"; return; }
+            } else {
+                FX.success(); location.href = "/dashboard"; return;
+            }
+        }
+        FX.error();
+        err.innerText = d.error || "Failed";
+    }catch(ex){ FX.error(); err.innerText = "Network error"; }
+    btn.disabled = false;
+}
+
+const FX = {
+  enabled: (function(){ try{ return localStorage.getItem("dlg_fx") !== "0"; }catch(e){ return true; } })(),
+  ctx: null,
+  beep(freq, dur, type, vol){
+    if(!FX.enabled) return;
+    try{
+      FX.ctx = FX.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = FX.ctx.createOscillator(), g = FX.ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq || 880; g.gain.value = vol || 0.05;
+      o.connect(g); g.connect(FX.ctx.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, FX.ctx.currentTime + (dur || 0.08));
+      o.stop(FX.ctx.currentTime + (dur || 0.08));
+    }catch(e){}
+  },
+  success(){ FX.beep(880, 0.09, "sine", 0.045); if(FX.enabled && navigator.vibrate) navigator.vibrate(12); },
+  error(){ FX.beep(220, 0.12, "sawtooth", 0.04); if(FX.enabled && navigator.vibrate) navigator.vibrate([10,40,10]); },
+  toggle(on){ FX.enabled = on; try{ localStorage.setItem("dlg_fx", on ? "1" : "0"); }catch(e){} },
+};
+
+(function(){
+  function addRipple(el,e){
+    var r=el.getBoundingClientRect();
+    var d=Math.max(r.width,r.height);
+    var dot=document.createElement("span");
+    dot.className="ripple-dot";
+    var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left-d/2;
+    var y=(e.touches?e.touches[0].clientY:e.clientY)-r.top-d/2;
+    dot.style.width=dot.style.height=d+"px";
+    dot.style.left=x+"px"; dot.style.top=y+"px";
+    el.appendChild(dot);
+    setTimeout(function(){dot.remove()},600);
+  }
+  document.addEventListener("click",function(e){
+    var el=e.target.closest(".btn,.eye");
+    if(!el) return;
+    el.classList.add("ripple");
+    addRipple(el,e);
+  },true);
+})();
+</script>
+</body>
+</html>
